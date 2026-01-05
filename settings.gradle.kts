@@ -16,7 +16,9 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven {  url = uri("https://jitpack.io") }  // Для android-vad
     }
+
 }
 
 rootProject.name = "My 1984 Application"

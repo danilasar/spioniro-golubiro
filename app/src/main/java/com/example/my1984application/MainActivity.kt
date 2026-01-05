@@ -16,6 +16,7 @@ import android.os.Looper
 import android.os.PowerManager
 import android.view.View
 import android.widget.TextView
+import android.widget.ScrollView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -28,7 +29,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnToggle: MaterialButton
     private lateinit var tvStatus: TextView
     private lateinit var logTextView: TextView
-    private lateinit var logScrollView: android.widget.ScrollView
+    private lateinit var logScrollView: ScrollView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Log.d("1984application", "Запуск MainActivity")
@@ -42,7 +43,7 @@ class MainActivity : AppCompatActivity() {
         logTextView = findViewById(R.id.logTextView)
         logScrollView = findViewById(R.id.logScrollView)
 
-        val rootLayout = findViewById<android.view.View>(R.id.main)
+        val rootLayout: View = findViewById(R.id.main)  // Явное указание типа
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -70,9 +71,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startSTTService() {
-        Log.d("STT", "АКТИВИТИ: Запуск сервиса")
+        Log.d("MainActivity", "Запуск сервиса")
         val intent = Intent(this, STTService::class.java).apply {
-            action = "ACTION_START" // Если вы добавили константы в сервис
+            action = "ACTION_START"
         }
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -81,38 +82,36 @@ class MainActivity : AppCompatActivity() {
                 startService(intent)
             }
         } catch (e: Exception) {
-            Log.e("STT", "Ошибка запуска: ${e.message}")
+            Log.e("MainActivity", "Ошибка запуска: ${e.message}")
         }
         updateUI()
     }
 
     private fun stopSTTService() {
-        Log.d("STT", "АКТИВИТИ: Остановка сервиса")
+        Log.d("MainActivity", "Остановка сервиса")
         val intent = Intent(this, STTService::class.java)
         stopService(intent)
 
-        // Небольшая задержка для обновления UI, чтобы сервис успел закрыться
         Handler(Looper.getMainLooper()).postDelayed({ updateUI() }, 300)
     }
 
     private fun startLogReader() {
         Thread {
             try {
-                // Очищаем старые логи в буфере системы, чтобы не видеть "вчерашний день"
                 Runtime.getRuntime().exec("logcat -c")
-                Thread.sleep(100) // Пауза для завершения очистки
+                Thread.sleep(100)
 
-                // Читаем поток. Фильтруем по вашему пакету
                 val process = Runtime.getRuntime().exec("logcat -v time *:D")
                 val reader = process.inputStream.bufferedReader()
 
                 var line: String?
-                while (true) {
-                    line = reader.readLine()
-                    if (line == null) break
-
-                    if (line.contains(packageName) || line.contains("STT") || line.contains("Watchdog")) {
-                        updateUiWithLog(line)
+                while (reader.readLine().also { line = it } != null) {
+                    line?.let { currentLine ->
+                        if (currentLine.contains(packageName) ||
+                            currentLine.contains("STT") ||
+                            currentLine.contains("Watchdog")) {
+                            updateUiWithLog(currentLine)
+                        }
                     }
                 }
             } catch (e: Exception) {
@@ -123,12 +122,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateUiWithLog(line: String) {
         runOnUiThread {
-            logTextView.append(line + "\n")
+            logTextView.append("$line\n")
             logScrollView.post {
                 logScrollView.fullScroll(View.FOCUS_DOWN)
             }
             if (logTextView.lineCount > 500) {
-                logTextView.text = logTextView.text.subSequence(logTextView.text.length / 2, logTextView.text.length)
+                val text = logTextView.text
+                logTextView.text = text.subSequence(text.length / 2, text.length)
             }
         }
     }
@@ -150,6 +150,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun isServiceRunning(serviceClass: Class<*>): Boolean {
         val manager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        @Suppress("DEPRECATION")
         for (service in manager.getRunningServices(Int.MAX_VALUE)) {
             if (serviceClass.name == service.service.className) {
                 return true
@@ -195,7 +196,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 startActivity(intent)
             } catch (e: Exception) {
-                Log.e("STT", "Не удалось запросить исключение батареи")
+                Log.e("MainActivity", "Не удалось запросить исключение батареи")
             }
         }
     }

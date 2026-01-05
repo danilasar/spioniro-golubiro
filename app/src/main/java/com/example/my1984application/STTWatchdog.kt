@@ -20,7 +20,7 @@ class STTWatchdog(
     @Volatile private var isWatching = false
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val handler = Handler(Looper.getMainLooper())
-    private val CHECK_INTERVAL = 10000L // 10 секунд между проверками
+    private val CHECK_INTERVAL = 20000L // 20 секунд между проверками
     private val SAMPLE_DURATION = 500 // мс аудио для анализа
     private val THRESHOLD = 800
 
