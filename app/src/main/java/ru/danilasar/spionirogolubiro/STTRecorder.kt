@@ -1,4 +1,4 @@
-package com.example.my1984application
+package ru.danilasar.spionirogolubiro
 
 import android.Manifest
 import android.content.Context

@@ -1,4 +1,4 @@
-package com.example.my1984application
+package ru.danilasar.spionirogolubiro
 
 import org.junit.Test
 

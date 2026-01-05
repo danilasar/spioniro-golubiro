@@ -1,4 +1,4 @@
-package com.example.my1984application
+package ru.danilasar.spionirogolubiro
 
 import android.Manifest
 import android.app.ActivityManager
@@ -138,13 +138,15 @@ class MainActivity : AppCompatActivity() {
         if (isRunning) {
             btnToggle.text = "Остановить мониторинг"
             btnToggle.setIconResource(android.R.drawable.ic_media_pause)
+
             tvStatus.text = "Статус: Работает"
-            tvStatus.setTextColor(Color.GREEN)
+            tvStatus.setTextColor(com.google.android.material.color.MaterialColors.getColor(tvStatus, com.google.android.material.R.attr.colorError))
         } else {
             btnToggle.text = "Запустить мониторинг"
             btnToggle.setIconResource(android.R.drawable.ic_media_play)
+
             tvStatus.text = "Статус: Остановлен"
-            tvStatus.setTextColor(Color.GRAY)
+            tvStatus.setTextColor(com.google.android.material.color.MaterialColors.getColor(tvStatus, com.google.android.material.R.attr.colorOnSurfaceVariant))
         }
     }
 

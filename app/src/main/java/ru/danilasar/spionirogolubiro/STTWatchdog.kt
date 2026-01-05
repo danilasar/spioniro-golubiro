@@ -1,4 +1,4 @@
-package com.example.my1984application
+package ru.danilasar.spionirogolubiro
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -6,10 +6,8 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.AudioManager
 import android.media.MediaRecorder
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.service.voice.VoiceInteractionService
 import android.util.Log
 
 

@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.my1984application"
+    namespace = "ru.danilasar.spionirogolubiro"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.my1984application"
+        applicationId = "ru.danilasar.spionirogolubiro"
         minSdk = 35
         targetSdk = 35
         versionCode = 1
@@ -54,5 +54,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.0")
+
+    implementation("com.google.android.material:material:1.12.0")
 
 }

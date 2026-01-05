@@ -1,4 +1,4 @@
-package com.example.my1984application
+package ru.danilasar.spionirogolubiro
 
 import android.Manifest
 import android.content.Context
@@ -57,14 +57,14 @@ class STTWriter(private val context: Context) {
             if (success) {
                 Log.d("STTWriter", "Успешно записано в $fileName.webm")
             } else {
-                // Фоллбэк на WAV
+                // Падаем на WAV
                 saveAsWav(File(dir, "$fileName.wav"), audioData)
             }
 
             var loc: Location? = null
             if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                 try {
-                    // Ждем получения локации, не блокируя поток
+                    // Ждём получения локации, не блокируя поток
                     loc = fusedLocationClient.lastLocation.await()
                 } catch (e: Exception) {
                     Log.e("STTWriter", "Не удалось получить локацию: ${e.message}")

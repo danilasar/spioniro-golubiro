@@ -1,4 +1,4 @@
-package com.example.my1984application
+package ru.danilasar.spionirogolubiro
 
 import android.Manifest
 import android.app.*
@@ -22,11 +22,9 @@ class STTService : Service() {
 
         recorder = STTRecorder(this,
             onResult = { audioData ->
-                // При сохранении writer сам подтянет GPS и проверит адреса
                 writer.saveAudioToFile(audioData)
             },
             onSilenceFallback = {
-                // Переходим в режим энергосбережения (Watchdog) быстрее
                 startWatchdogMode()
             }
         )
